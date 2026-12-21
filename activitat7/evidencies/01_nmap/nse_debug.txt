@@ -1,0 +1,19 @@
+# Nmap 7.993 scan initiated Mon Dec 21 15:54:05 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" --unprivileged --script +http-enum,+http-sql-injection -p 3000 -d -oN nse_debug.txt localhost
+--------------- Timing report ---------------
+  hostgroups: min 1, max 100000
+  rtt-timeouts: init 1000, min 100, max 10000
+  max-scan-delay: TCP 1000, UDP 1000, SCTP 1000
+  parallelism: min 0, max 0
+  max-retries: 10, host-timeout: 0
+  min-rate: 0, max-rate: 0
+---------------------------------------------
+Nmap scan report for localhost (127.0.0.1)
+Host is up, received conn-refused (0.00s latency).
+Other addresses for localhost (not scanned): ::1
+Scanned at 2026-12-21 15:54:05 Hora estándar romance for 0s
+
+PORT     STATE SERVICE REASON
+3000/tcp open  ppp     syn-ack
+
+Read from C:\Program Files (x86)\Nmap: nmap-protocols nmap-services.
+# Nmap done at Mon Dec 21 15:54:05 2026 -- 1 IP address (1 host up) scanned in 0.69 seconds

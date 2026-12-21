@@ -1,0 +1,1500 @@
+<?xml version="1.0"?>
+<OWASPZAPReport programName="ZAP" version="2.17.1" generated="lun, 21 dic 2026 16:16:17" created="2026-12-21T15:16:17.761754100Z">
+	
+		<site name="http://localhost:3000" host="localhost" port="3000" ssl="false">
+			<alerts>
+				
+					<alertitem>
+						<pluginid>40018</pluginid>
+						<alertRef>40018</alertRef>
+						<alert>Inyecci&#xf3;n SQL</alert>
+						<name>Inyecci&#xf3;n SQL</name>
+						<riskcode>3</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>Alto (Baja)</riskdesc>
+						<confidencedesc>Baja</confidencedesc>
+						<desc>&lt;p&gt;Inyecci&#xf3;n SQL puede ser posible.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/rest/products/search?q=%27%28</uri>
+									<nodeName>http://localhost:3000/rest/products/search (q)</nodeName>
+									<method>GET</method>
+									<param>q</param>
+									<attack>&apos;(</attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/user/login</uri>
+									<nodeName>http://localhost:3000/rest/user/login ()({email,password})</nodeName>
+									<method>POST</method>
+									<param>email</param>
+									<attack>&apos;</attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;No conf&#xed;e en los datos de entrada del lado del cliente, incluso si existe una validaci&#xf3;n del lado del cliente.&lt;/p&gt;&lt;p&gt;Como norma general, escriba la verificaci&#xf3;n de los datos en el lado del servidor.&lt;/p&gt;&lt;p&gt;Si la aplicaci&#xf3;n usa JDBC, use PreparedStatement o CallableStatement, con par&#xe1;metros pasados &#x200b;&#x200b;por &apos;?&apos;&lt;/p&gt;&lt;p&gt;Si la aplicaci&#xf3;n usa ASP, use objetos de comando ADO con verificaci&#xf3;n de tipo fuerte y consultas parametrizadas.&lt;/p&gt;&lt;p&gt;Si se pueden usar los procedimientos almacenados de la base de datos, util&#xed;celos.&lt;/p&gt;&lt;p&gt;&#xa1;*No* concatene cadenas en consultas en el procedimiento almacenado, o use &apos;exec&apos;, &apos;exex immediate&apos; o una funci&#xf3;n equivalente!&lt;/p&gt;&lt;p&gt;No cree consultas SQL din&#xe1;micas mediante la concatenaci&#xf3;n de cadenas simples.&lt;/p&gt;&lt;p&gt;Escape todos los datos recibidos del cliente.&lt;/p&gt;&lt;p&gt;Aplique una &apos;lista de permitidos&apos; para caracteres permitidos o una &apos;lista de denegados&apos; para caracteres no permitidos en la entrada del usuario.&lt;/p&gt;&lt;p&gt;Aplique el principio de privilegio m&#xed;nimo utilizando el usuario de base de datos con el menor privilegio posible.&lt;/p&gt;&lt;p&gt;En particular, evite utilizar usuarios de bases de datos &apos;sa&apos; o &apos;db-owner&apos;. Esto no elimina la inyecci&#xf3;n SQL, pero minimiza su impacto.&lt;/p&gt;&lt;p&gt;Otorgue el acceso m&#xed;nimo a la base de datos que sea necesario para la aplicaci&#xf3;n.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html&lt;/p&gt;</reference>
+						<cweid>89</cweid>
+						<wascid>19</wascid>
+						<sourceid>6585</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10003</pluginid>
+						<alertRef>10003</alertRef>
+						<alert>Librer&#xed;a JS Vulnerable</alert>
+						<name>Librer&#xed;a JS Vulnerable</name>
+						<riskcode>3</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Alto (Media)</riskdesc>
+						<confidencedesc>Media</confidencedesc>
+						<desc>&lt;p&gt;La biblioteca identificada parece ser vulnerable.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/api-docs/swagger-ui-bundle.js</uri>
+									<nodeName>http://localhost:3000/api-docs/swagger-ui-bundle.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>DOMPurify.version=&quot;3.4.12&quot;</evidence>
+									<otherinfo>La biblioteca identificada DOMPurify, versi&#xf3;n 3.4.12, es vulnerable.CVE-2026-109345
+CVE-2026-140391
+CVE-2026-75838
+CVE-2026-144292
+CVE-2026-116802
+CVE-2026-116803
+CVE-2026-116804
+https://github.com/cure53/DOMPurify/security/advisories/GHSA-mrv2-3pqr-j5jr
+https://github.com/cure53/DOMPurify/security/advisories/GHSA-c6gr-qvv4-5v3f
+https://www.vulncheck.com/advisories/dompurify-before-3.4.18-safe-for-templates-bypass-leading-to-xss
+https://github.com/cure53/DOMPurify/releases/tag/3.5.0
+https://github.com/cure53/DOMPurify/releases/tag/3.4.16
+https://github.com/cure53/DOMPurify/commit/3067f7746769
+https://github.com/cure53/DOMPurify/releases/tag/3.4.17
+https://github.com/cure53/DOMPurify/pull/1672
+https://github.com/cure53/DOMPurify/pull/1636
+https://github.com/cure53/DOMPurify/security/advisories/GHSA-qm7q-q8h9-jg8q
+https://github.com/cure53/DOMPurify/pull/1557
+https://github.com/cure53/DOMPurify/pull/1744
+https://github.com/cure53/DOMPurify/security/advisories/GHSA-55q2-fjhq-7xh7
+https://github.com/cure53/DOMPurify/security/advisories/GHSA-6688-9rhm-gjv2
+https://github.com/cure53/DOMPurify/commit/a77a3e78b59f72fa4d1c83f22e121ad9cc7d3575
+https://github.com/cure53/DOMPurify/releases/tag/3.4.13
+https://github.com/cure53/DOMPurify/commit/d05b24333a25f6f2e949493749523563f15230e2
+https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j
+https://github.com/cure53/DOMPurify/commit/b9b9d80f7e401771c2ccaef5f45def7eec8f27d7
+https://github.com/cure53/DOMPurify/security/advisories/GHSA-cg2g-xh64-v4q7
+</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Actualice a la versi&#xf3;n m&#xe1;s reciente de la biblioteca afectada.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;La biblioteca identificada DOMPurify, versi&#xf3;n 3.4.12, es vulnerable.CVE-2026-109345&lt;/p&gt;&lt;p&gt;CVE-2026-140391&lt;/p&gt;&lt;p&gt;CVE-2026-75838&lt;/p&gt;&lt;p&gt;CVE-2026-144292&lt;/p&gt;&lt;p&gt;CVE-2026-116802&lt;/p&gt;&lt;p&gt;CVE-2026-116803&lt;/p&gt;&lt;p&gt;CVE-2026-116804&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/security/advisories/GHSA-mrv2-3pqr-j5jr&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/security/advisories/GHSA-c6gr-qvv4-5v3f&lt;/p&gt;&lt;p&gt;https://www.vulncheck.com/advisories/dompurify-before-3.4.18-safe-for-templates-bypass-leading-to-xss&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/releases/tag/3.5.0&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/releases/tag/3.4.16&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/commit/3067f7746769&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/releases/tag/3.4.17&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/pull/1672&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/pull/1636&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/security/advisories/GHSA-qm7q-q8h9-jg8q&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/pull/1557&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/pull/1744&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/security/advisories/GHSA-55q2-fjhq-7xh7&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/security/advisories/GHSA-6688-9rhm-gjv2&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/commit/a77a3e78b59f72fa4d1c83f22e121ad9cc7d3575&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/releases/tag/3.4.13&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/commit/d05b24333a25f6f2e949493749523563f15230e2&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/security/advisories/GHSA-hrxw-jjj6-2g2j&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/commit/b9b9d80f7e401771c2ccaef5f45def7eec8f27d7&lt;/p&gt;&lt;p&gt;https://github.com/cure53/DOMPurify/security/advisories/GHSA-cg2g-xh64-v4q7&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://top10.owasp.org/2021/A06_2021-Vulnerable_and_Outdated_Components/&lt;/p&gt;</reference>
+						<cweid>1395</cweid>
+						<wascid>-1</wascid>
+						<sourceid>179</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10202</pluginid>
+						<alertRef>10202</alertRef>
+						<alert>Ausencia de Tokens Anti-CSRF</alert>
+						<name>Ausencia de Tokens Anti-CSRF</name>
+						<riskcode>2</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>Medio (Baja)</riskdesc>
+						<confidencedesc>Baja</confidencedesc>
+						<desc>&lt;p&gt;No se encontraron tokens Anti-CSRF en formulario de env&#xed;o HTML.&lt;/p&gt;&lt;p&gt;Una solicutud falsa entre sitios en un ataque que compromete y obliga a una v&#xed;ctima a enviar su solicitud HTTP a un destino objetivo sin su conocimiento o intenci&#xf3;n para poder realizar una acci&#xf3;n como v&#xed;ctima. La causa oculta es la funcionalidad de la aplicaci&#xf3;n utilizando acciones de URL/formulario que pueden ser adivinados de forma repetible. La naturaleza del ataque es que CSRG explota la confianza que un sitio web proporciona a un usuario. Por el contrario, las cadenas de comandos de los sitios cruzados (XSS) explotan la confianza que un usuario proporciona en un sitio web. Al igual que XSS, los ataques CSRG no son de forma necesaria de sitios cruzados, pero hay la posibilidad de que si pueden serlo. La falsificaci&#xf3;n de las solicitudes ente los sitios tambi&#xe9;n se conoce como CSRF, XSRG, ataques con un solo clic, montaje de sesi&#xf3;n, diputado confundido y navegaci&#xf3;n en alta mar.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Los ataques de CSRG son muy efectivos en varias situaciones, que incluyen:&lt;/p&gt;&lt;p&gt;*La victima tiene una sesi&#xf3;n activa en el sitio de destino.&lt;/p&gt;&lt;p&gt;    *La v&#xed;ctima se autoriza por medio de la autenticaci&#xf3;n HTTP en el sitio de destino.&lt;/p&gt;&lt;p&gt;    *La v&#xed;ctima se encuentra en la misma red local que el sitio de destino.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;CSRF se ha utilizado especialmente para poder realizar una acci&#xf3;n contra un sitio objetivo utilizando los privilegios de la v&#xed;ctima, pero se han revelado t&#xe9;cnicas recientes para difundir informaci&#xf3;n al obtener el acceso a la respuesta. El riesgo de divulgaci&#xf3;n de informaci&#xf3;n aumenta de forma dr&#xe1;stica cuando el sitio de destino se encuentra vulnerable a XSS, porque XSS se puede utilizar como una plataforma para CSRF, lo que le permite al atacante que opere desde adentro de los l&#xed;ites de la misma pol&#xed;tica de origen.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;form action=&quot;./profile&quot; method=&quot;post&quot; style=&quot;width: 90%; margin-right: auto; margin-left: auto;&quot;&gt;</evidence>
+									<otherinfo>No se ha encontrado ning&#xfa;n token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 3: &quot;email&quot; &quot;role&quot; &quot;username&quot; ].</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;form action=&quot;./profile/image/file&quot; style=&quot;margin-top: 16px; width: 90%; margin-right: auto; margin-left: auto;&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;</evidence>
+									<otherinfo>No se ha encontrado ning&#xfa;n token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 1: &quot;picture&quot; ].</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;form action=&quot;./profile/image/url&quot; style=&quot;margin-top: 8px; width: 90%; margin-right: auto; margin-left: auto;&quot; method=&quot;post&quot;&gt;</evidence>
+									<otherinfo>No se ha encontrado ning&#xfa;n token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 2: &quot;url&quot; ].</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>3</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Fase: Arquitectura y Dise&#xf1;o&lt;/p&gt;&lt;p&gt;Utilizar una biblioteca o framework verificado y confiable que evite esta vulnerabilidad o proporcione elementos que faciliten evitarla.&lt;/p&gt;&lt;p&gt;Por ejemplo, utilice el paquete anti-CSRG como el CSRGuard de OWASP.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Fase: Implementaci&#xf3;n&lt;/p&gt;&lt;p&gt;Aseg&#xfa;rese de que su aplicaci&#xf3;n est&#xe9; libre de fallas de secuencias de comandos entre sitios, ya que la mayor&#xed;a de las defensas de CSRF pueden detenerse por alto por medio del uso de secuencias de comandos manejadas por el atacante.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Fase: Arquitectura y Dise&#xf1;o&lt;/p&gt;&lt;p&gt;Origina un nonce &#xfa;nico para cada uno de los formularios, coloque el nonce en el formularo y confirme la independencia al obtener el formulario. Aseg&#xfa;rese de que el nonce no sea predecible (CWE-330).&lt;/p&gt;&lt;p&gt;Usted tiene que tener en cuenta que esto puede pasar desapercibido utilizando XSS.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Identificar las operaciones que sean especialmente peligrosas. Cuando el usuario desarrolla una operaci&#xf3;n peligrosa, env&#xed;e una solicitud de confirmaci&#xf3;n de forma separada para poder garantizar que el usuario tenga la intenci&#xf3;n de desarrollar esa operaci&#xf3;n.&lt;/p&gt;&lt;p&gt;Usted tiene que tener en cuenta que esto puede pasar desapercibido utilizando XSS.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Utilice el control de gesti&#xf3;n de la sesi&#xf3;n de ESAPI.&lt;/p&gt;&lt;p&gt;Este control introduce un elemento para CSRF.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;No utilice el m&#xe9;todo GET para ninguna de las solicitudes que puedan desencadenar un cambio de estado.&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;Fase: Implementaci&#xf3;n&lt;/p&gt;&lt;p&gt;Revise que la solicitud se cre&#xf3; en la p&#xe1;gina esperada. Esto podr&#xed;a quebrar la funcionalidad aut&#xe9;ntica, ya que los usuarios o los representantes puede ser que hayan desactivado el env&#xed;o de Referer por motivos de privacidad.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;No se ha encontrado ning&#xfa;n token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 3: &quot;email&quot; &quot;role&quot; &quot;username&quot; ].&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html&lt;/p&gt;&lt;p&gt;https://cwe.mitre.org/data/definitions/352.html&lt;/p&gt;</reference>
+						<cweid>352</cweid>
+						<wascid>9</wascid>
+						<sourceid>470</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10055</pluginid>
+						<alertRef>10055-4</alertRef>
+						<alert>CSP: Directiva Wildcard</alert>
+						<name>CSP: Directiva Wildcard</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medio (Alta)</riskdesc>
+						<confidencedesc>Alta</confidencedesc>
+						<desc>&lt;p&gt;Content Security Policy (CSP) es una capa de seguridad a&#xf1;adida que ayuda a detectar y mitigar ciertos tipos de ataques. Incluyendo (pero no limitado a) Cross Site Scripting (XSS), y ataques de inyecci&#xf3;n de datos. Estos ataques se utilizan, para todo, desde el robo de datos a la desfiguraci&#xf3;n de sitios o la distribuci&#xf3;n de malware. CSP proporciona un conjunto de cabeceras HTTP est&#xe1;ndar que permiten a los propietarios de sitios web declarar las fuentes de contenido aprobadas que los navegadores deber&#xed;an poder cargar en esa p&#xe1;gina. Los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, im&#xe1;genes y objetos incrustables como applets Java, ActiveX y archivos de audio y v&#xed;deo.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>img-src &apos;self&apos; /assets/public/images/uploads/default.svg; script-src &apos;self&apos; &apos;unsafe-eval&apos;</evidence>
+									<otherinfo>Las siguientes directivas permiten fuentes comod&#xed;n (o ancestros), no est&#xe1;n definidas, o est&#xe1;n definidas de forma demasiado amplia:
+style-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Aseg&#xfa;rese de que su servidor web, servidor de aplicaci&#xf3;n, balanceador de carga, etc. est&#xe1; configurado apropiadamente para establecer la cabecera de Pol&#xed;tica de Seguridad de Contenido.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;Las siguientes directivas permiten fuentes comod&#xed;n (o ancestros), no est&#xe1;n definidas, o est&#xe1;n definidas de forma demasiado amplia:&lt;/p&gt;&lt;p&gt;style-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/HtmlUnit/htmlunit-csp&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp#resource-options&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>470</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10055</pluginid>
+						<alertRef>10055-13</alertRef>
+						<alert>CSP: Failure to Define Directive with No Fallback</alert>
+						<name>CSP: Failure to Define Directive with No Fallback</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medio (Alta)</riskdesc>
+						<confidencedesc>Alta</confidencedesc>
+						<desc>&lt;p&gt;The Content Security Policy fails to define one of the directives that has no fallback. Missing/excluding them is the same as allowing anything.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/api-docs</uri>
+									<nodeName>http://localhost:3000/api-docs</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;none&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/assets/i18n</uri>
+									<nodeName>http://localhost:3000/assets/i18n</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;none&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/assets/public</uri>
+									<nodeName>http://localhost:3000/assets/public</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;none&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/assets/public/images/carousel</uri>
+									<nodeName>http://localhost:3000/assets/public/images/carousel</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>default-src &apos;none&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>img-src &apos;self&apos; /assets/public/images/uploads/default.svg; script-src &apos;self&apos; &apos;unsafe-eval&apos;</evidence>
+									<otherinfo>The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Aseg&#xfa;rese de que su servidor web, servidor de aplicaci&#xf3;n, balanceador de carga, etc. est&#xe1; configurado apropiadamente para establecer la cabecera de Pol&#xed;tica de Seguridad de Contenido.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;The directive(s): frame-ancestors, form-action, base-uri is/are among the directives that do not fallback to default-src.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/HtmlUnit/htmlunit-csp&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp#resource-options&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>741</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10055</pluginid>
+						<alertRef>10055-10</alertRef>
+						<alert>CSP: script-src unsafe-eval</alert>
+						<name>CSP: script-src unsafe-eval</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medio (Alta)</riskdesc>
+						<confidencedesc>Alta</confidencedesc>
+						<desc>&lt;p&gt;Content Security Policy (CSP) es una capa de seguridad a&#xf1;adida que ayuda a detectar y mitigar ciertos tipos de ataques. Incluyendo (pero no limitado a) Cross Site Scripting (XSS), y ataques de inyecci&#xf3;n de datos. Estos ataques se utilizan, para todo, desde el robo de datos a la desfiguraci&#xf3;n de sitios o la distribuci&#xf3;n de malware. CSP proporciona un conjunto de cabeceras HTTP est&#xe1;ndar que permiten a los propietarios de sitios web declarar las fuentes de contenido aprobadas que los navegadores deber&#xed;an poder cargar en esa p&#xe1;gina. Los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, im&#xe1;genes y objetos incrustables como applets Java, ActiveX y archivos de audio y v&#xed;deo.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>img-src &apos;self&apos; /assets/public/images/uploads/default.svg; script-src &apos;self&apos; &apos;unsafe-eval&apos;</evidence>
+									<otherinfo>script-src incluye unsafe-eval.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Aseg&#xfa;rese de que su servidor web, servidor de aplicaci&#xf3;n, balanceador de carga, etc. est&#xe1; configurado apropiadamente para establecer la cabecera de Pol&#xed;tica de Seguridad de Contenido.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;script-src incluye unsafe-eval.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/HtmlUnit/htmlunit-csp&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp#resource-options&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>470</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10055</pluginid>
+						<alertRef>10055-6</alertRef>
+						<alert>CSP: style-src unsafe-inline</alert>
+						<name>CSP: style-src unsafe-inline</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medio (Alta)</riskdesc>
+						<confidencedesc>Alta</confidencedesc>
+						<desc>&lt;p&gt;Content Security Policy (CSP) es una capa de seguridad a&#xf1;adida que ayuda a detectar y mitigar ciertos tipos de ataques. Incluyendo (pero no limitado a) Cross Site Scripting (XSS), y ataques de inyecci&#xf3;n de datos. Estos ataques se utilizan, para todo, desde el robo de datos a la desfiguraci&#xf3;n de sitios o la distribuci&#xf3;n de malware. CSP proporciona un conjunto de cabeceras HTTP est&#xe1;ndar que permiten a los propietarios de sitios web declarar las fuentes de contenido aprobadas que los navegadores deber&#xed;an poder cargar en esa p&#xe1;gina. Los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, im&#xe1;genes y objetos incrustables como applets Java, ActiveX y archivos de audio y v&#xed;deo.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>img-src &apos;self&apos; /assets/public/images/uploads/default.svg; script-src &apos;self&apos; &apos;unsafe-eval&apos;</evidence>
+									<otherinfo>style-src incluye unsafe-inline.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Aseg&#xfa;rese de que su servidor web, servidor de aplicaci&#xf3;n, balanceador de carga, etc. est&#xe1; configurado apropiadamente para establecer la cabecera de Pol&#xed;tica de Seguridad de Contenido.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;style-src incluye unsafe-inline.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/HtmlUnit/htmlunit-csp&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp#resource-options&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>470</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10038</pluginid>
+						<alertRef>10038-1</alertRef>
+						<alert>Cabecera Content Security Policy (CSP) no configurada</alert>
+						<name>Cabecera Content Security Policy (CSP) no configurada</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medio (Alta)</riskdesc>
+						<confidencedesc>Alta</confidencedesc>
+						<desc>&lt;p&gt;La Pol&#xed;tica de seguridad de contenido (CSP) es una capa adicional de seguridad que ayuda a detectar y mitigar ciertos tipos de ataques, incluidos Cross Site Scripting (XSS) y ataques de inyecci&#xf3;n de datos. Estos ataques se utilizan para todo, desde el robo de datos hasta la desfiguraci&#xf3;n del sitio o la distribuci&#xf3;n de malware. CSP proporciona un conjunto de encabezados HTTP est&#xe1;ndar que permiten a los propietarios de sitios web declarar fuentes de contenido aprobadas que los navegadores deber&#xed;an poder cargar en esa p&#xe1;gina; los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, im&#xe1;genes y objetos incrustados como applets de Java, ActiveX, archivos de audio y video.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/</uri>
+									<nodeName>http://localhost:3000/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxbjrl0&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(40)</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxp1rzp&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;notification received&quot;,&quot;9c297196ecf8...)</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxf7qrd&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;notification received&quot;,&quot;ab5b8d18378f...)</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ei82jdz2&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;verifyLocalXssChallenge&quot;,&quot;apple&quot;])</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Aseg&#xfa;rese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. est&#xe9; configurado para establecer la cabecera Content-Security-Policy.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP&lt;/p&gt;&lt;p&gt;https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html&lt;/p&gt;&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://w3c.github.io/webappsec-csp/&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp&lt;/p&gt;&lt;p&gt;https://caniuse.com/#feat=contentsecuritypolicy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>1</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10098</pluginid>
+						<alertRef>10098</alertRef>
+						<alert>Configuraci&#xf3;n Incorrecta Cross-Domain</alert>
+						<name>Configuraci&#xf3;n Incorrecta Cross-Domain</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medio (Media)</riskdesc>
+						<confidencedesc>Media</confidencedesc>
+						<desc>&lt;p&gt;La carga de datos del navegador web puede ser posible, debido a una mala configuraci&#xf3;n de Cross Origin Resource Sharing (CORS) en el servidor web.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/chunk-DBPdFzgj.js</uri>
+									<nodeName>http://localhost:3000/chunk-DBPdFzgj.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>Access-Control-Allow-Origin: *</evidence>
+									<otherinfo>La configuraci&#xf3;n incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuraci&#xf3;n err&#xf3;nea podr&#xed;a ser utilizada por un atacante para acceder a datos que est&#xe1;n disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/chunk-DUxhVIAN.js</uri>
+									<nodeName>http://localhost:3000/chunk-DUxhVIAN.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>Access-Control-Allow-Origin: *</evidence>
+									<otherinfo>La configuraci&#xf3;n incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuraci&#xf3;n err&#xf3;nea podr&#xed;a ser utilizada por un atacante para acceder a datos que est&#xe1;n disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/polyfills.js</uri>
+									<nodeName>http://localhost:3000/polyfills.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>Access-Control-Allow-Origin: *</evidence>
+									<otherinfo>La configuraci&#xf3;n incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuraci&#xf3;n err&#xf3;nea podr&#xed;a ser utilizada por un atacante para acceder a datos que est&#xe1;n disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/scripts.js</uri>
+									<nodeName>http://localhost:3000/scripts.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>Access-Control-Allow-Origin: *</evidence>
+									<otherinfo>La configuraci&#xf3;n incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuraci&#xf3;n err&#xf3;nea podr&#xed;a ser utilizada por un atacante para acceder a datos que est&#xe1;n disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/styles.css</uri>
+									<nodeName>http://localhost:3000/styles.css</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>Access-Control-Allow-Origin: *</evidence>
+									<otherinfo>La configuraci&#xf3;n incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuraci&#xf3;n err&#xf3;nea podr&#xed;a ser utilizada por un atacante para acceder a datos que est&#xe1;n disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Aseg&#xfa;rese de que los datos confidenciales no est&#xe9;n disponibles de forma no autenticada (por ejemplo, mediante listas blancas de direcciones IP).&lt;/p&gt;&lt;p&gt;Configure el encabezado HTTP &quot;Access-Control-Allow-Origin&quot; a un conjunto m&#xe1;s restrictivo de dominios, o elimine todos los encabezados CORS por completo, para permitir que el navegador web aplique la Pol&#xed;tica del Mismo Origen (SOP) de una manera m&#xe1;s restrictiva.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;La configuraci&#xf3;n incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuraci&#xf3;n err&#xf3;nea podr&#xed;a ser utilizada por un atacante para acceder a datos que est&#xe1;n disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://vulncat.fortify.com/en/detail?category=HTML5&amp;subcategory=Overly%20Permissive%20CORS%20Policy&lt;/p&gt;</reference>
+						<cweid>264</cweid>
+						<wascid>14</wascid>
+						<sourceid>4</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10020</pluginid>
+						<alertRef>10020-1</alertRef>
+						<alert>Falta de cabecera Anti-Clickjacking</alert>
+						<name>Falta de cabecera Anti-Clickjacking</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medio (Media)</riskdesc>
+						<confidencedesc>Media</confidencedesc>
+						<desc>&lt;p&gt;La respuesta no protege contra ataques de &quot;ClickJacking&quot;. Debes incluir Content-Security-Policy con la directiva &quot;frame-ancestors&quot; o X-Frame-Options.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxbjrl0&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(40)</nodeName>
+									<method>POST</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxp1rzp&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;notification received&quot;,&quot;9c297196ecf8...)</nodeName>
+									<method>POST</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxf7qrd&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;notification received&quot;,&quot;ab5b8d18378f...)</nodeName>
+									<method>POST</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ei92d43m&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;verifyLocalXssChallenge&quot;,&quot;apple&quot;]42...)</nodeName>
+									<method>POST</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ei82jdz2&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;verifyLocalXssChallenge&quot;,&quot;apple&quot;])</nodeName>
+									<method>POST</method>
+									<param>x-frame-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Los navegadores web modernos admiten las cabeceras HTTP Content-Security-Policy y X-Frame-Options. Aseg&#xfa;rese de que una de ellas est&#xe1; configurada en todas las p&#xe1;ginas web devueltas por su sitio/aplicaci&#xf3;n.&lt;/p&gt;&lt;p&gt;Si espera que la p&#xe1;gina est&#xe9; enmarcada solo por p&#xe1;ginas en su servidor (por ejemplo, si forma parte de un FRAMESET), utilice SAMEORIGIN; de lo contrario, si no espera que la p&#xe1;gina est&#xe9; enmarcada, utilice DENY. Alternativamente, considere implementar la directiva &quot;frame-ancestors&quot; de la Pol&#xed;tica de Seguridad de Contenidos.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options&lt;/p&gt;</reference>
+						<cweid>1021</cweid>
+						<wascid>15</wascid>
+						<sourceid>24</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>3</pluginid>
+						<alertRef>3-1</alertRef>
+						<alert>ID de sesi&#xf3;n en la Reescritura de URL</alert>
+						<name>ID de sesi&#xf3;n en la Reescritura de URL</name>
+						<riskcode>2</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Medio (Alta)</riskdesc>
+						<confidencedesc>Alta</confidencedesc>
+						<desc>&lt;p&gt;La reescritura de URL se utiliza para rastrear el ID de sesi&#xf3;n del usuario. El ID de sesi&#xf3;n puede ser revelado a trav&#xe9;s del encabezado cross-site referer. Adem&#xe1;s, el ID de sesi&#xf3;n puede almacenarse en el historial del navegador o en los registros del servidor.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxbmifq&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)</nodeName>
+									<method>GET</method>
+									<param>sid</param>
+									<attack></attack>
+									<evidence>TJbNC3bJM9HwaszEAAAA</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=websocket&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,transport)</nodeName>
+									<method>GET</method>
+									<param>sid</param>
+									<attack></attack>
+									<evidence>TJbNC3bJM9HwaszEAAAA</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxbjrl0&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(40)</nodeName>
+									<method>POST</method>
+									<param>sid</param>
+									<attack></attack>
+									<evidence>TJbNC3bJM9HwaszEAAAA</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxp1rzp&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;notification received&quot;,&quot;9c297196ecf8...)</nodeName>
+									<method>POST</method>
+									<param>sid</param>
+									<attack></attack>
+									<evidence>TJbNC3bJM9HwaszEAAAA</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxf7qrd&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;notification received&quot;,&quot;ab5b8d18378f...)</nodeName>
+									<method>POST</method>
+									<param>sid</param>
+									<attack></attack>
+									<evidence>TJbNC3bJM9HwaszEAAAA</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Para contenido seguro, ponga el ID de sesi&#xf3;n en una cookie. Para ser a&#xfa;n m&#xe1;s seguro considere usar una combinaci&#xf3;n de cookie y URL rewrite.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://seclists.org/webappsec/2002/q4/111&lt;/p&gt;</reference>
+						<cweid>598</cweid>
+						<wascid>13</wascid>
+						<sourceid>28</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10055</pluginid>
+						<alertRef>10055-3</alertRef>
+						<alert>CSP: Avisos</alert>
+						<name>CSP: Avisos</name>
+						<riskcode>1</riskcode>
+						<confidence>3</confidence>
+						<riskdesc>Bajo (Alta)</riskdesc>
+						<confidencedesc>Alta</confidencedesc>
+						<desc>&lt;p&gt;Content Security Policy (CSP) es una capa de seguridad a&#xf1;adida que ayuda a detectar y mitigar ciertos tipos de ataques. Incluyendo (pero no limitado a) Cross Site Scripting (XSS), y ataques de inyecci&#xf3;n de datos. Estos ataques se utilizan, para todo, desde el robo de datos a la desfiguraci&#xf3;n de sitios o la distribuci&#xf3;n de malware. CSP proporciona un conjunto de cabeceras HTTP est&#xe1;ndar que permiten a los propietarios de sitios web declarar las fuentes de contenido aprobadas que los navegadores deber&#xed;an poder cargar en esa p&#xe1;gina. Los tipos cubiertos son JavaScript, CSS, marcos HTML, fuentes, im&#xe1;genes y objetos incrustables como applets Java, ActiveX y archivos de audio y v&#xed;deo.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param>Content-Security-Policy</param>
+									<attack></attack>
+									<evidence>img-src &apos;self&apos; /assets/public/images/uploads/default.svg; script-src &apos;self&apos; &apos;unsafe-eval&apos;</evidence>
+									<otherinfo>Errores:
+Unrecognized source-expression /assets/public/images/uploads/default.svg
+</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Aseg&#xfa;rese de que su servidor web, servidor de aplicaci&#xf3;n, balanceador de carga, etc. est&#xe1; configurado apropiadamente para establecer la cabecera de Pol&#xed;tica de Seguridad de Contenido.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;Errores:&lt;/p&gt;&lt;p&gt;Unrecognized source-expression /assets/public/images/uploads/default.svg&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;https://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;https://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/HtmlUnit/htmlunit-csp&lt;/p&gt;&lt;p&gt;https://web.dev/articles/csp#resource-options&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>470</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10096</pluginid>
+						<alertRef>10096</alertRef>
+						<alert>Divulgaci&#xf3;n de Marcas de Tiempo - Unix</alert>
+						<name>Divulgaci&#xf3;n de Marcas de Tiempo - Unix</name>
+						<riskcode>1</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>Bajo (Baja)</riskdesc>
+						<confidencedesc>Baja</confidencedesc>
+						<desc>&lt;p&gt;Una marca de tiempo fue revelada por la aplicaci&#xf3;n/servidor web. - Unix&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/api-docs/swagger-ui-standalone-preset.js</uri>
+									<nodeName>http://localhost:3000/api-docs/swagger-ui-standalone-preset.js</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>1518500249</evidence>
+									<otherinfo>1518500249, que se eval&#xfa;a como: 2018-02-13 06:37:29.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/admin/application-configuration</uri>
+									<nodeName>http://localhost:3000/rest/admin/application-configuration</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>1969196030</evidence>
+									<otherinfo>1969196030, que se eval&#xfa;a como: 2032-05-26 16:53:50.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/admin/application-configuration</uri>
+									<nodeName>http://localhost:3000/rest/admin/application-configuration</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>1970691216</evidence>
+									<otherinfo>1970691216, que se eval&#xfa;a como: 2032-06-13 00:13:36.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/products/search?q=</uri>
+									<nodeName>http://localhost:3000/rest/products/search (q)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>1969196030</evidence>
+									<otherinfo>1969196030, que se eval&#xfa;a como: 2032-05-26 16:53:50.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/products/search?q=</uri>
+									<nodeName>http://localhost:3000/rest/products/search (q)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>1970691216</evidence>
+									<otherinfo>1970691216, que se eval&#xfa;a como: 2032-06-13 00:13:36.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Confirmar que los datos encontrados de informaci&#xf3;n sobre la marca de tiempo no son sensibles, ni se pueden usar en patrones explotables de divulgaci&#xf3;n.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;1518500249, que se eval&#xfa;a como: 2018-02-13 06:37:29.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://cwe.mitre.org/data/definitions/200.html&lt;/p&gt;</reference>
+						<cweid>497</cweid>
+						<wascid>13</wascid>
+						<sourceid>178</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90022</pluginid>
+						<alertRef>90022</alertRef>
+						<alert>Divulgaci&#xf3;n de error de aplicaci&#xf3;n</alert>
+						<name>Divulgaci&#xf3;n de error de aplicaci&#xf3;n</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Bajo (Media)</riskdesc>
+						<confidencedesc>Media</confidencedesc>
+						<desc>&lt;p&gt;Esta p&#xe1;gina contiene un mensaje de error/advertencia que podr&#xed;a revelar informaci&#xf3;n sensible como la ubicaci&#xf3;n del archivo que produjo la excepci&#xf3;n no controlada. Esta informaci&#xf3;n puede ser usada para lanzas futuros ataques contra la aplicaci&#xf3;n web. La alerta podr&#xed;a ser una falso positivo si el mensaje de error es encontrado dentro de una p&#xe1;gina de documentaci&#xf3;n.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/api</uri>
+									<nodeName>http://localhost:3000/api</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest</uri>
+									<nodeName>http://localhost:3000/rest</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/admin</uri>
+									<nodeName>http://localhost:3000/rest/admin</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/order-history</uri>
+									<nodeName>http://localhost:3000/rest/order-history</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/products</uri>
+									<nodeName>http://localhost:3000/rest/products</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/products/1</uri>
+									<nodeName>http://localhost:3000/rest/products/1</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/user</uri>
+									<nodeName>http://localhost:3000/rest/user</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/user/login</uri>
+									<nodeName>http://localhost:3000/rest/user/login</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500 Internal Server Error</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>9</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Revisar el c&#xf3;digo de fuente de esta p&#xe1;gina. Implementaci&#xf3;n de p&#xe1;ginas de error personalizadas. Considerar implementar un mecanismos para proveer una &#xfa;nica referencia/identificaci&#xf3;n de error para el cliente (navegador) mientras insertando los detalles en el sitio del navegador y no exponi&#xe9;ndolos al usuario.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference></reference>
+						<cweid>550</cweid>
+						<wascid>13</wascid>
+						<sourceid>734</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10021</pluginid>
+						<alertRef>10021</alertRef>
+						<alert>Falta encabezado X-Content-Type-Options</alert>
+						<name>Falta encabezado X-Content-Type-Options</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Bajo (Media)</riskdesc>
+						<confidencedesc>Media</confidencedesc>
+						<desc>&lt;p&gt;La cabecera Anti-MIME-Sniffing X-Content-Type-Options no se ha establecido en &apos;nosniff&apos;. Esto permite que las versiones anteriores de Internet Explorer y Chrome realicen MIME-sniffing en el cuerpo de la respuesta, lo que puede provocar que el cuerpo d&#xe9; la respuesta se interprete y se muestre como un tipo de contenido distinto del tipo de contenido declarado. Las versiones actuales (principios de 2014) y heredadas de Firefox utilizar&#xe1;n el tipo de contenido declarado (si se establece uno), en lugar de realizar MIME-sniffing.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxbmifq&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)</nodeName>
+									<method>GET</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>Este problema a&#xfa;n se aplica a las p&#xe1;ginas de tipo error (401, 403, 500, etc.), ya que esas p&#xe1;ginas a menudo se ven afectadas por problemas de inyecci&#xf3;n, en cuyo caso a&#xfa;n existe la preocupaci&#xf3;n de que los navegadores husmeen las p&#xe1;ginas lejos de su tipo de contenido real.
+En el umbral &#xab;Alto&#xbb; esta regla de an&#xe1;lisis no alertar&#xe1; sobre respuestas de error del cliente o servidor.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehx75xin</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,t,transport)</nodeName>
+									<method>GET</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>Este problema a&#xfa;n se aplica a las p&#xe1;ginas de tipo error (401, 403, 500, etc.), ya que esas p&#xe1;ginas a menudo se ven afectadas por problemas de inyecci&#xf3;n, en cuyo caso a&#xfa;n existe la preocupaci&#xf3;n de que los navegadores husmeen las p&#xe1;ginas lejos de su tipo de contenido real.
+En el umbral &#xab;Alto&#xbb; esta regla de an&#xe1;lisis no alertar&#xe1; sobre respuestas de error del cliente o servidor.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxbjrl0&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(40)</nodeName>
+									<method>POST</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>Este problema a&#xfa;n se aplica a las p&#xe1;ginas de tipo error (401, 403, 500, etc.), ya que esas p&#xe1;ginas a menudo se ven afectadas por problemas de inyecci&#xf3;n, en cuyo caso a&#xfa;n existe la preocupaci&#xf3;n de que los navegadores husmeen las p&#xe1;ginas lejos de su tipo de contenido real.
+En el umbral &#xab;Alto&#xbb; esta regla de an&#xe1;lisis no alertar&#xe1; sobre respuestas de error del cliente o servidor.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxp1rzp&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;notification received&quot;,&quot;9c297196ecf8...)</nodeName>
+									<method>POST</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>Este problema a&#xfa;n se aplica a las p&#xe1;ginas de tipo error (401, 403, 500, etc.), ya que esas p&#xe1;ginas a menudo se ven afectadas por problemas de inyecci&#xf3;n, en cuyo caso a&#xfa;n existe la preocupaci&#xf3;n de que los navegadores husmeen las p&#xe1;ginas lejos de su tipo de contenido real.
+En el umbral &#xab;Alto&#xbb; esta regla de an&#xe1;lisis no alertar&#xe1; sobre respuestas de error del cliente o servidor.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/socket.io/?EIO=4&amp;transport=polling&amp;t=ehxf7qrd&amp;sid=TJbNC3bJM9HwaszEAAAA</uri>
+									<nodeName>http://localhost:3000/socket.io/ (EIO,sid,t,transport)(42[&quot;notification received&quot;,&quot;ab5b8d18378f...)</nodeName>
+									<method>POST</method>
+									<param>x-content-type-options</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo>Este problema a&#xfa;n se aplica a las p&#xe1;ginas de tipo error (401, 403, 500, etc.), ya que esas p&#xe1;ginas a menudo se ven afectadas por problemas de inyecci&#xf3;n, en cuyo caso a&#xfa;n existe la preocupaci&#xf3;n de que los navegadores husmeen las p&#xe1;ginas lejos de su tipo de contenido real.
+En el umbral &#xab;Alto&#xbb; esta regla de an&#xe1;lisis no alertar&#xe1; sobre respuestas de error del cliente o servidor.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Aseg&#xfa;rese de que la aplicaci&#xf3;n/servidor web establece el encabezado Content-Type adecuadamente, y que establece el encabezado X-Content-Type-Options a &apos;nosniff&apos; para todas las p&#xe1;ginas web.&lt;/p&gt;&lt;p&gt;Si es posible, aseg&#xfa;rese de que el usuario final utiliza un navegador web moderno y compatible con los est&#xe1;ndares que no realiza MIME-sniffing en absoluto, o que puede ser dirigido por la aplicaci&#xf3;n web/servidor web para que no realice MIME-sniffing.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;Este problema a&#xfa;n se aplica a las p&#xe1;ginas de tipo error (401, 403, 500, etc.), ya que esas p&#xe1;ginas a menudo se ven afectadas por problemas de inyecci&#xf3;n, en cuyo caso a&#xfa;n existe la preocupaci&#xf3;n de que los navegadores husmeen las p&#xe1;ginas lejos de su tipo de contenido real.&lt;/p&gt;&lt;p&gt;En el umbral &#xab;Alto&#xbb; esta regla de an&#xe1;lisis no alertar&#xe1; sobre respuestas de error del cliente o servidor.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)&lt;/p&gt;&lt;p&gt;https://owasp.org/www-community/Security_Headers&lt;/p&gt;</reference>
+						<cweid>693</cweid>
+						<wascid>15</wascid>
+						<sourceid>28</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>2</pluginid>
+						<alertRef>2</alertRef>
+						<alert>Revelaci&#xf3;n de IP privada</alert>
+						<name>Revelaci&#xf3;n de IP privada</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Bajo (Media)</riskdesc>
+						<confidencedesc>Media</confidencedesc>
+						<desc>&lt;p&gt;Se ha encontrado una IP privada (como 10.x.x.x, 172.x.x.x, 192.168.x.x) o un nombre de host privado de Amazon EC2 (por ejemplo, ip-10-0-56-78) en el cuerpo de la respuesta HTTP. Esta informaci&#xf3;n podr&#xed;a ser &#xfa;til para futuros ataques dirigidos a sistemas internos.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/profile</uri>
+									<nodeName>http://localhost:3000/profile</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>172.17.0.1</evidence>
+									<otherinfo>172.17.0.1
+172.17.0.1
+</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/admin/application-configuration</uri>
+									<nodeName>http://localhost:3000/rest/admin/application-configuration</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>192.168.99.100:3000</evidence>
+									<otherinfo>192.168.99.100:3000
+192.168.99.100:4200
+</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/order-history</uri>
+									<nodeName>http://localhost:3000/rest/order-history</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>172.17.0.1</evidence>
+									<otherinfo>172.17.0.1
+172.17.0.1
+</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>3</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Eliminar la direcci&#xf3;n IP privada del cuerpo de la respuesta HTTP. Para los comentarios, utilice comentarios JSP/ASP/PHP en lugar de comentarios HTML/JavaScript que pueden ser vistos por los navegadores de los clientes.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;172.17.0.1&lt;/p&gt;&lt;p&gt;172.17.0.1&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc1918&lt;/p&gt;</reference>
+						<cweid>497</cweid>
+						<wascid>13</wascid>
+						<sourceid>130</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10109</pluginid>
+						<alertRef>10109</alertRef>
+						<alert>Aplicaci&#xf3;n Web Moderna</alert>
+						<name>Aplicaci&#xf3;n Web Moderna</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informativo (Media)</riskdesc>
+						<confidencedesc>Media</confidencedesc>
+						<desc>&lt;p&gt;The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000</uri>
+									<nodeName>http://localhost:3000</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script&gt;
+    window.addEventListener(&quot;load&quot;, function(){
+      window.cookieconsent.initialise({
+        &quot;palette&quot;: {
+          &quot;popup&quot;: { &quot;background&quot;: &quot;var(--theme-primary)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; },
+          &quot;button&quot;: { &quot;background&quot;: &quot;var(--theme-accent)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; }
+        },
+        &quot;theme&quot;: &quot;classic&quot;,
+        &quot;position&quot;: &quot;bottom-right&quot;,
+        &quot;content&quot;: { &quot;message&quot;: &quot;This website uses fruit cookies to ensure you get the juiciest tracking experience.&quot;, &quot;dismiss&quot;: &quot;Me want it!&quot;, &quot;link&quot;: &quot;But me wait!&quot;, &quot;href&quot;: &quot;https://www.youtube.com/watch?v=9PnbKL3wuH4&quot; }
+      })});
+  &lt;/script&gt;</evidence>
+									<otherinfo>No se han encontrado enlaces aunque s&#xed; scripts, lo que indica que se trata de una aplicaci&#xf3;n web moderna.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/</uri>
+									<nodeName>http://localhost:3000/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script&gt;
+    window.addEventListener(&quot;load&quot;, function(){
+      window.cookieconsent.initialise({
+        &quot;palette&quot;: {
+          &quot;popup&quot;: { &quot;background&quot;: &quot;var(--theme-primary)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; },
+          &quot;button&quot;: { &quot;background&quot;: &quot;var(--theme-accent)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; }
+        },
+        &quot;theme&quot;: &quot;classic&quot;,
+        &quot;position&quot;: &quot;bottom-right&quot;,
+        &quot;content&quot;: { &quot;message&quot;: &quot;This website uses fruit cookies to ensure you get the juiciest tracking experience.&quot;, &quot;dismiss&quot;: &quot;Me want it!&quot;, &quot;link&quot;: &quot;But me wait!&quot;, &quot;href&quot;: &quot;https://www.youtube.com/watch?v=9PnbKL3wuH4&quot; }
+      })});
+  &lt;/script&gt;</evidence>
+									<otherinfo>No se han encontrado enlaces aunque s&#xed; scripts, lo que indica que se trata de una aplicaci&#xf3;n web moderna.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/api-docs/</uri>
+									<nodeName>http://localhost:3000/api-docs/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script src=&quot;./swagger-ui-bundle.js&quot;&gt; &lt;/script&gt;</evidence>
+									<otherinfo>No se han encontrado enlaces aunque s&#xed; scripts, lo que indica que se trata de una aplicaci&#xf3;n web moderna.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/favicon.ico</uri>
+									<nodeName>http://localhost:3000/favicon.ico</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script&gt;
+    window.addEventListener(&quot;load&quot;, function(){
+      window.cookieconsent.initialise({
+        &quot;palette&quot;: {
+          &quot;popup&quot;: { &quot;background&quot;: &quot;var(--theme-primary)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; },
+          &quot;button&quot;: { &quot;background&quot;: &quot;var(--theme-accent)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; }
+        },
+        &quot;theme&quot;: &quot;classic&quot;,
+        &quot;position&quot;: &quot;bottom-right&quot;,
+        &quot;content&quot;: { &quot;message&quot;: &quot;This website uses fruit cookies to ensure you get the juiciest tracking experience.&quot;, &quot;dismiss&quot;: &quot;Me want it!&quot;, &quot;link&quot;: &quot;But me wait!&quot;, &quot;href&quot;: &quot;https://www.youtube.com/watch?v=9PnbKL3wuH4&quot; }
+      })});
+  &lt;/script&gt;</evidence>
+									<otherinfo>No se han encontrado enlaces aunque s&#xed; scripts, lo que indica que se trata de una aplicaci&#xf3;n web moderna.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/sitemap.xml</uri>
+									<nodeName>http://localhost:3000/sitemap.xml</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>&lt;script&gt;
+    window.addEventListener(&quot;load&quot;, function(){
+      window.cookieconsent.initialise({
+        &quot;palette&quot;: {
+          &quot;popup&quot;: { &quot;background&quot;: &quot;var(--theme-primary)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; },
+          &quot;button&quot;: { &quot;background&quot;: &quot;var(--theme-accent)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; }
+        },
+        &quot;theme&quot;: &quot;classic&quot;,
+        &quot;position&quot;: &quot;bottom-right&quot;,
+        &quot;content&quot;: { &quot;message&quot;: &quot;This website uses fruit cookies to ensure you get the juiciest tracking experience.&quot;, &quot;dismiss&quot;: &quot;Me want it!&quot;, &quot;link&quot;: &quot;But me wait!&quot;, &quot;href&quot;: &quot;https://www.youtube.com/watch?v=9PnbKL3wuH4&quot; }
+      })});
+  &lt;/script&gt;</evidence>
+									<otherinfo>No se han encontrado enlaces aunque s&#xed; scripts, lo que indica que se trata de una aplicaci&#xf3;n web moderna.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Se trata de una alerta informativa, por lo que no es necesario realizar ning&#xfa;n cambio.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;No se han encontrado enlaces aunque s&#xed; scripts, lo que indica que se trata de una aplicaci&#xf3;n web moderna.&lt;/p&gt;</otherinfo>
+						<reference></reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>783</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10111</pluginid>
+						<alertRef>10111</alertRef>
+						<alert>Petici&#xf3;n de Autenticaci&#xf3;n Identificada</alert>
+						<name>Petici&#xf3;n de Autenticaci&#xf3;n Identificada</name>
+						<riskcode>0</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>Informativo (Baja)</riskdesc>
+						<confidencedesc>Baja</confidencedesc>
+						<desc>&lt;p&gt;La petici&#xf3;n en cuesti&#xf3;n se ha identificado como una petici&#xf3;n de autenticaci&#xf3;n. El campo &quot;Otra informaci&#xf3;n&quot; contiene un conjunto de l&#xed;neas key=vvalue que identifican cualquier campo relevante. Si la solicitud est&#xe1; en un contexto que tiene un m&#xe9;todo de autenticaci&#xf3;n configurado como &quot;Detecci&#xf3;n autom&#xe1;tica&quot;, esta regla cambiar&#xe1; la autenticaci&#xf3;n para que coincida con la petici&#xf3;n identificada.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/api/Users/</uri>
+									<nodeName>http://localhost:3000/api/Users/ ()({email,password,passwordRepeat,securityQuestion:{id,question,createdAt,updatedAt},securityAnswer})</nodeName>
+									<method>POST</method>
+									<param>email</param>
+									<attack></attack>
+									<evidence>password</evidence>
+									<otherinfo>userParam=email
+userValue=alumne.a7.bac253@juice-sh.op
+passwordParam=password
+referer=http://localhost:3000/</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/user/login</uri>
+									<nodeName>http://localhost:3000/rest/user/login ()({email,password})</nodeName>
+									<method>POST</method>
+									<param>email</param>
+									<attack></attack>
+									<evidence>password</evidence>
+									<otherinfo>userParam=email
+userValue=alumne.a7.bac253@juice-sh.op
+passwordParam=password
+referer=http://localhost:3000/</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>2</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Se trata de una alerta informativa y no de una vulnerabilidad, por lo que no hay nada que corregir.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;userParam=email&lt;/p&gt;&lt;p&gt;userValue=alumne.a7.bac253@juice-sh.op&lt;/p&gt;&lt;p&gt;passwordParam=password&lt;/p&gt;&lt;p&gt;referer=http://localhost:3000/&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/&lt;/p&gt;</reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>434</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10112</pluginid>
+						<alertRef>10112</alertRef>
+						<alert>Respuesta de Gesti&#xf3;n de Sesi&#xf3;n Identificada</alert>
+						<name>Respuesta de Gesti&#xf3;n de Sesi&#xf3;n Identificada</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informativo (Media)</riskdesc>
+						<confidencedesc>Media</confidencedesc>
+						<desc>&lt;p&gt;Se ha identificado que la respuesta dada contiene un token de gesti&#xf3;n de sesi&#xf3;n. El campo &apos;Other Info&apos; contiene un conjunto de tokens de cabecera que pueden utilizarse en el m&#xe9;todo Header Based Session Management (gesti&#xf3;n de sesi&#xf3;n basado en cabecera). Si la petici&#xf3;n se encuentra en un contexto que tiene un m&#xe9;todo Session Management establecido en &quot;Auto-Detect&quot;, esta regla cambiar&#xe1; la gesti&#xf3;n de sesi&#xf3;n para utilizar los tokens identificados.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:3000/rest/user/login</uri>
+									<nodeName>http://localhost:3000/rest/user/login ()({email,password})</nodeName>
+									<method>POST</method>
+									<param>authentication.token</param>
+									<attack></attack>
+									<evidence>authentication.token</evidence>
+									<otherinfo>json:authentication.token</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/continue-code</uri>
+									<nodeName>http://localhost:3000/rest/continue-code</nodeName>
+									<method>GET</method>
+									<param>continueCode</param>
+									<attack></attack>
+									<evidence>continueCode</evidence>
+									<otherinfo>json:continueCode</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:3000/rest/user/login</uri>
+									<nodeName>http://localhost:3000/rest/user/login ()({email,password})</nodeName>
+									<method>POST</method>
+									<param>authentication.token</param>
+									<attack></attack>
+									<evidence>authentication.token</evidence>
+									<otherinfo>json:authentication.token</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>3</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Se trata de una alerta informativa y no de una vulnerabilidad, por lo que no hay nada que corregir.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;json:authentication.token&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/&lt;/p&gt;</reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>441</sourceid>
+					</alertitem>
+				
+			</alerts>
+		</site>
+	
+	
+		<insights>
+			
+				<insight>
+					<level>Medio</level>
+					<reason>Exceeded High</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.code.4xx</key>
+					<description>Percentage of responses with status code 4xx</description>
+					<statistic>51</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Bajo</level>
+					<reason>Advertencia</reason>
+					<site></site>
+					<key>insight.log.error</key>
+					<description>ZAP errors logged - see the zap.log file for details</description>
+					<statistic>9</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Bajo</level>
+					<reason>Advertencia</reason>
+					<site></site>
+					<key>insight.log.warn</key>
+					<description>ZAP warnings logged - see the zap.log file for details</description>
+					<statistic>222</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.code.1xx</key>
+					<description>Percentage of responses with status code 1xx</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.code.2xx</key>
+					<description>Percentage of responses with status code 2xx</description>
+					<statistic>41</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.code.3xx</key>
+					<description>Percentage of responses with status code 3xx</description>
+					<statistic>4</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.code.5xx</key>
+					<description>Percentage of responses with status code 5xx</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.application/javascript</key>
+					<description>Percentage of endpoints with content type application/javascript</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.application/json</key>
+					<description>Percentage of endpoints with content type application/json</description>
+					<statistic>3</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.font/woff2</key>
+					<description>Percentage of endpoints with content type font/woff2</description>
+					<statistic>4</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.image/avif</key>
+					<description>Percentage of endpoints with content type image/avif</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.image/jpeg</key>
+					<description>Percentage of endpoints with content type image/jpeg</description>
+					<statistic>4</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.image/png</key>
+					<description>Percentage of endpoints with content type image/png</description>
+					<statistic>3</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.image/svg+xml</key>
+					<description>Percentage of endpoints with content type image/svg+xml</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.image/x-icon</key>
+					<description>Percentage of endpoints with content type image/x-icon</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.text/css</key>
+					<description>Percentage of endpoints with content type text/css</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.text/html</key>
+					<description>Percentage of endpoints with content type text/html</description>
+					<statistic>87</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.ctype.text/plain</key>
+					<description>Percentage of endpoints with content type text/plain</description>
+					<statistic>2</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.method.GET</key>
+					<description>Percentage of endpoints with method GET</description>
+					<statistic>98</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.method.POST</key>
+					<description>Percentage of endpoints with method POST</description>
+					<statistic>1</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Informativo</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.endpoint.total</key>
+					<description>Count of total endpoints</description>
+					<statistic>785</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Informaci&#xf3;n</level>
+					<reason>Exceeded Low</reason>
+					<site>http://localhost:3000</site>
+					<key>insight.response.slow</key>
+					<description>Percentage of slow responses</description>
+					<statistic>13</statistic>
+				</insight>
+			
+		</insights>
+	
+	
+	
+</OWASPZAPReport>

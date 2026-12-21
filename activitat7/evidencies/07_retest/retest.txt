@@ -1,0 +1,6 @@
+RE-TEST SQL Injection — /rest/products/search (param q)
+
+                         ABANS (3000, vulnerable)            DESPRES (3002, corregit)
+cerca normal 'apple'   | 200 OK  files=3  exfiltrat=NO    | 200 OK  files=3  exfiltrat=NO
+cometa  test'          | HTTP 500  SQLITE_ERROR: near &quot;&#39;%&#39;&quot;: syntax error | 200 OK  files=0  exfiltrat=NO
+UNION exfiltra email   | 200 OK  files=1  exfiltrat=['admin@juice-sh.op'] | 200 OK  files=0  exfiltrat=NO

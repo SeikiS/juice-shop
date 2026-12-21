@@ -1,0 +1,16 @@
+15:02:45 OK N01_inici
+15:02:46 OK N02_cerca_apple
+15:02:47 OK N03_detall_producte
+15:02:49 OK N04_registre
+15:02:51 OK N05_login
+15:02:52 OK N06_afegir_cistella
+15:02:53 OK N07_cistella
+15:02:55 OK N08_perfil
+15:02:57 OK N09_historial_comandes
+15:02:58 OK N10_adreces
+15:02:59 OK N11_contacte
+15:03:00 OK N12_about
+15:03:30 FALLA N13_ftp: page.goto: Timeout 30000ms exceeded.
+15:03:32 OK N14_api_docs
+15:03:34 OK N15_logout
+15:03:34 Usuari de prova: alumne.a7.bac253@juice-sh.op (contrasenya desada fora d'evidències)

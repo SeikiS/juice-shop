@@ -1,0 +1,9 @@
+PoC minima - SQL Injection confirmada a GET /rest/products/search (param q)
+Motor: SQLite. Columna reflectida al camp JSON 'name' = columna 2 de 10.
+
+1) sqlite_version()      : 3.44.2
+2) Taula d'usuaris       : taula=Users, files=148
+3) Nom de les taules     : Users,sqlite_sequence,Addresses,Passkeys,Baskets,Products,BasketItems,Captchas,Cards,Challenges,ChallengeDependencies,Complaints,Deliveries,Feedbacks,Hints,ImageCaptchas,Memories,PrivacyRequests,Quantities,Recycles,SecurityQuestions,SecurityAnswers,Wallets
+4) Evidencia d'impacte   : admin@juice-sh.op
+
+Nota: nomes 1 fila per demostrar impacte; no s'ha fet cap bolcat massiu.

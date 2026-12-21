@@ -1,0 +1,4 @@
+GET /rest/products/search?q=apple HTTP/1.1
+Host: localhost:3002
+Accept: application/json
+

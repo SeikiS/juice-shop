@@ -1,0 +1,14 @@
+# Comprovació manual de rutes conegudes (curl, 2026-12-21 15:54:06)
+/                                             200 text/html; charset=UTF-8 9984B
+/robots.txt                                   200 text/plain; charset=utf-8 28B
+/ftp                                          200 text/html; charset=utf-8 11318B
+/ftp/legal.md                                 200 text/markdown; charset=UTF-8 3047B
+/api-docs                                     301 text/html; charset=UTF-8 158B
+/metrics                                      200 text/plain; version=0.0.4; charset=utf-8 26239B
+/rest/admin/application-version               200 application/json; charset=utf-8 20B
+/rest/admin/application-configuration         200 application/json; charset=utf-8 36154B
+/api/Products                                 200 application/json; charset=utf-8 26411B
+/api/Users                                    401 text/html; charset=utf-8 972B
+/rest/products/search?q=apple                 200 application/json; charset=utf-8 1617B
+/socket.io/                                   400 application/json 40B
+/ruta-que-no-existeix-xyz                     200 text/html; charset=UTF-8 9984B

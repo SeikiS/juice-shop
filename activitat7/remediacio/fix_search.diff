@@ -1,0 +1,26 @@
+commit 36f5227c382ab7ffd728a5521714eb2091920c68
+Author: Seiki Sarrias <seiki.sarrias@uvic.cat>
+Date:   Mon Dec 21 16:53:06 2026 +0100
+
+    Corregeix SQL Injection a la cerca de productes
+    
+    Substitueix la consulta amb interpolacio directa del parametre q per una
+    consulta parametritzada amb bind (:q) a routes/search.ts. Aixo neutralitza
+    la injeccio UNION detectada a GET /rest/products/search (Activitat 7).
+
+diff --git a/routes/search.ts b/routes/search.ts
+index 52e1a60a3..8d53a7182 100644
+--- a/routes/search.ts
++++ b/routes/search.ts
+@@ -20,7 +20,10 @@ export function searchProducts () {
+   return (req: Request, res: Response, next: NextFunction) => {
+     let criteria: any = req.query.q === 'undefined' ? '' : req.query.q ?? ''
+     criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)
+-    models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`) // vuln-code-snippet vuln-line unionSqlInjectionChallenge dbSchemaChallenge
++    models.sequelize.query(
++      'SELECT * FROM Products WHERE ((name LIKE :q OR description LIKE :q) AND deletedAt IS NULL) ORDER BY name',
++      { replacements: { q: `%${criteria}%` } }
++    ) // Activitat 7: consulta parametritzada (bind :q) per corregir la SQL Injection (UNION) del paràmetre q
+       .then(([products]: any) => {
+         const dataString = JSON.stringify(products)
+         if (challengeUtils.notSolved(challenges.unionSqlInjectionChallenge)) { // vuln-code-snippet hide-start

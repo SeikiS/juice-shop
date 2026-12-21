@@ -1,0 +1,33 @@
+﻿{
+    "component":  {
+                      "key":  "juice-shop-a7",
+                      "name":  "OWASP Juice Shop (Activitat 7)",
+                      "qualifier":  "TRK",
+                      "measures":  [
+                                       {
+                                           "metric":  "bugs",
+                                           "value":  "62",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "code_smells",
+                                           "value":  "46",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "ncloc",
+                                           "value":  "35582"
+                                       },
+                                       {
+                                           "metric":  "vulnerabilities",
+                                           "value":  "56",
+                                           "bestValue":  false
+                                       },
+                                       {
+                                           "metric":  "security_hotspots",
+                                           "value":  "0",
+                                           "bestValue":  true
+                                       }
+                                   ]
+                  }
+}

@@ -1,0 +1,72 @@
+Packet.dll present, library version 1.90
+wpcap.dll present, library version: Npcap version 1.90, based on libpcap version 1.10.7 (64-bit time_t)
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-21 15:54 +0100
+--------------- Timing report ---------------
+  hostgroups: min 1, max 100000
+  rtt-timeouts: init 1000, min 100, max 10000
+  max-scan-delay: TCP 1000, UDP 1000, SCTP 1000
+  parallelism: min 0, max 0
+  max-retries: 10, host-timeout: 0
+  min-rate: 0, max-rate: 0
+---------------------------------------------
+NSE: Using Lua 5.4.
+NSE: Arguments from CLI: 
+NSE: Loaded 2 scripts for scanning.
+NSE: Script Pre-scanning.
+NSE: Starting runlevel 1 (of 1) scan.
+Initiating NSE at 15:54
+Completed NSE at 15:54, 0.00s elapsed
+mass_dns: Using DNS server 192.168.200.9
+mass_dns: Using DNS server 192.168.200.10
+Initiating Parallel DNS resolution of 1 host. at 15:54
+Completed Parallel DNS resolution of 1 host. at 15:54, 0.00s elapsed
+Warning: Hostname localhost resolves to 2 IPs. Using 127.0.0.1.
+Initiating Ping Scan at 15:54
+Scanning localhost (127.0.0.1) [2 ports]
+Completed Ping Scan at 15:54, 0.00s elapsed (1 total hosts)
+Overall sending rates: 2000.00 packets / s.
+Initiating Parallel DNS resolution of 1 host. at 15:54
+Completed Parallel DNS resolution of 1 host. at 15:54, 0.00s elapsed
+Initiating Connect Scan at 15:54
+Scanning localhost (127.0.0.1) [1 port]
+Discovered open port 3000/tcp on 127.0.0.1
+Completed Connect Scan at 15:54, 0.00s elapsed (1 total ports)
+Overall sending rates: 1000.00 packets / s.
+NSE: Script scanning 127.0.0.1.
+NSE: Starting runlevel 1 (of 1) scan.
+Initiating NSE at 15:54
+NSE: Starting http-enum against localhost (127.0.0.1:3000).
+NSE: [http-enum 127.0.0.1:3000] Loading fingerprint database: C:\Program Files (x86)\Nmap/nselib/data/http-fingerprints.lua
+NSE: [http-enum 127.0.0.1:3000] Loaded 299 fingerprints
+NSE: Starting http-sql-injection against localhost (127.0.0.1:3000).
+NSE: [http-enum 127.0.0.1:3000] HTTP: Host returns 200 instead of 404.
+NSE: [http-enum 127.0.0.1:3000] Exiting due to ambiguous response from web server on 127.0.0.1:3000. All URIs return status 200.
+NSE: Finished http-enum against localhost (127.0.0.1:3000).
+NSE: [http-sql-injection 127.0.0.1:3000] Current http cache size (1465684 bytes) exceeds max size of 1000000
+NSE: [http-sql-injection 127.0.0.1:3000] Testing 1 suspicious URLs
+NSE: http-sql-injection against localhost (127.0.0.1:3000) threw an error!
+C:\Program Files (x86)\Nmap/nselib/url.lua:382: bad argument #3 to 'gsub' (number expected, got string)
+stack traceback:
+	[C]: in function 'string.gsub'
+	C:\Program Files (x86)\Nmap/nselib/url.lua:382: in function 'url.parse_query'
+	C:\Program Files (x86)\Nmap/scripts\http-sql-injection.nse:103: in upvalue 'build_injection_vector'
+	C:\Program Files (x86)\Nmap/scripts\http-sql-injection.nse:276: in function <C:\Program Files (x86)\Nmap/scripts\http-sql-injection.nse:228>
+	(...tail calls...)
+
+Completed NSE at 15:54, 0.56s elapsed
+Nmap scan report for localhost (127.0.0.1)
+Host is up, received conn-refused (0.00s latency).
+Other addresses for localhost (not scanned): ::1
+Scanned at 2026-12-21 15:54:05 Hora estándar romance for 0s
+
+PORT     STATE SERVICE REASON
+3000/tcp open  ppp     syn-ack
+Final times for host: srtt: 0 rttvar: 3750  to: 100000
+
+NSE: Script Post-scanning.
+NSE: Starting runlevel 1 (of 1) scan.
+Initiating NSE at 15:54
+Completed NSE at 15:54, 0.00s elapsed
+Read from C:\Program Files (x86)\Nmap: nmap-protocols nmap-services.
+Nmap done: 1 IP address (1 host up) scanned in 0.69 seconds
+NSE: max memory allocated 5.720MB
